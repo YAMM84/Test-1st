@@ -19,7 +19,8 @@ jobs:
       - name: Run agent
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python agent/morning_digest.py
+      run: python agent/morning_digest.py/agent/morning_digest.py
+        
       - name: Commit digest
         run: |
           git config user.name "github-actions"
