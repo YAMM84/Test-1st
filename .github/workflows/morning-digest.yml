@@ -1,4 +1,4 @@
-```yaml
+
 name: Morning Digest Agent
 
 on:
@@ -31,4 +31,3 @@ jobs:
           git add agent/digests
           git diff --cached --quiet || git commit -m "Daily digest"
           git push
-```
