@@ -1,9 +1,13 @@
+```yaml
 name: Morning Digest Agent
 
 on:
   schedule:
     - cron: "0 22 * * *"
   workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/morning-digest.yml
 
 permissions:
   contents: write
@@ -19,8 +23,7 @@ jobs:
       - name: Run agent
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      run: python agent/morning_digest.py/agent/morning_digest.py
-        
+        run: python agent/morning_digest.py/agent/morning_digest.py
       - name: Commit digest
         run: |
           git config user.name "github-actions"
@@ -28,3 +31,4 @@ jobs:
           git add agent/digests
           git diff --cached --quiet || git commit -m "Daily digest"
           git push
+```
